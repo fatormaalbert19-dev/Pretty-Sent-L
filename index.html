@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For Sento 💗</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body{
+      margin:0;
+      min-height:100svh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #ff5fa2, #ff8fc6);
+      color:#ffffff;
+      padding:18px;
+    }
+
+    .card{
+      width:100%;
+      max-width:520px;
+      background: rgba(255,255,255,0.14);
+      border-radius:22px;
+      padding:22px 18px;
+      text-align:center;
+      box-shadow: 0 25px 60px rgba(0,0,0,.22);
+      backdrop-filter: blur(10px);
+    }
+
+    h1{
+      margin:4px 0 6px;
+      font-size:28px;
+    }
+
+    .subtitle{
+      font-size:13px;
+      opacity:.9;
+      margin-bottom:14px;
+    }
+
+    .message{
+      text-align:left;
+      background: rgba(255,255,255,0.10);
+      border-radius:16px;
+      padding:14px;
+      font-size:16px;
+      line-height:1.6;
+    }
+
+    .message p{
+      margin:10px 0;
+    }
+
+    .buttons{
+      margin-top:14px;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:none;
+      border-radius:14px;
+      padding:12px 14px;
+      font-size:15px;
+      font-weight:600;
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .music{
+      background: rgba(255,255,255,0.25);
+      color:#ffffff;
+    }
+
+    .yes{
+      background:#ffffff;
+      color:#ff2f86;
+    }
+
+    .status{
+      margin-top:10px;
+      font-size:13px;
+      min-height:16px;
+      opacity:.9;
+    }
+
+    .footer{
+      margin-top:12px;
+      font-size:13px;
+      opacity:.85;
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id="bgm" loop preload="auto">
+    <source src="https://cdn.pixabay.com/audio/2022/10/16/audio_7c5c6cfa42.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Sento H. Mansaray 💗</h1>
+    <div class="subtitle">A Valentine message from Jamal</div>
+
+    <div class="message">
+      <p>Sento, I want to speak honestly and calmly from my heart.</p>
+
+      <p>We’ve shared five years together, and I don’t take that lightly. I’ve made mistakes that hurt you deeply, and I own them fully. I know I broke your trust, and I understand why that pain still exists.</p>
+
+      <p>What I want you to know is that loving you has never been a question for me. Even in my worst moments, my heart always knew where it belonged. You are the person I want to build with, grow with, and choose the right way.</p>
+
+      <p>I’m not asking you to forget the hurt or rush your healing. I’m asking for the chance to show consistency, honesty, and real change with my actions, not just words.</p>
+
+      <p>This Valentine’s Day, I want you to know that I choose you intentionally, and I’m willing to do the work to earn your trust again.</p>
+
+      <p><strong>If your heart allows it, will you be my Valentine? 💗</strong></p>
+    </div>
+
+    <div class="buttons">
+      <button class="music" onclick="playMusic()">Play music 🎶</button>
+      <button class="yes" onclick="sayYes()">Yes 💖</button>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div class="footer">With sincerity, Jamal</div>
+  </div>
+
+  <script>
+    const audio = document.getElementById("bgm");
+    const statusText = document.getElementById("status");
+
+    window.addEventListener("load", () => {
+      audio.play().then(() => {
+        statusText.textContent = "Music is playing 🎶";
+        setTimeout(() => statusText.textContent = "", 1600);
+      }).catch(() => {
+        statusText.textContent = "Tap Play music if sound doesn’t start.";
+      });
+    });
+
+    function playMusic(){
+      audio.play().then(() => {
+        statusText.textContent = "Music is playing 🎶";
+        setTimeout(() => statusText.textContent = "", 1600);
+      }).catch(() => {
+        statusText.textContent = "Tap again. Some phones block autoplay.";
+      });
+    }
+
+    function sayYes(){
+      audio.play().catch(() => {});
+      const msg = encodeURIComponent("Yes Jamal 💗 I’ll be your Valentine.");
+      window.location.href = "sms:?&body=" + msg;
+    }
+  </script>
+
+</body>
+</html>
